@@ -1,0 +1,233 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5c46">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>成绩单 · 成绩查询平台</title>
+  <meta name="description" content="成绩查询平台，学生个人成绩单。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page page--result">
+  <div class="ambient ambient--result" aria-hidden="true">
+    <span class="orb orb--one"></span>
+    <span class="orb orb--two"></span>
+    <span class="ambient__grid"></span>
+  </div>
+
+  <div class="print-head" aria-hidden="true">
+    <span>成绩查询平台</span>
+    <strong>学生成绩单</strong>
+  </div>
+
+  <header class="site-header site-header--result">
+    <a class="brand" href="index.html" aria-label="成绩查询平台学生成绩查询首页">
+      <span class="brand__mark" aria-hidden="true"><span>成</span></span>
+      <span class="brand__text">
+        <strong>成绩查询平台</strong>
+        <small>学业成绩查询</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <button id="print-button" class="button button--ghost" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 7V3.5h9V7M4 7h12a1.5 1.5 0 0 1 1.5 1.5v5H15v3H5v-3H2.5v-5A1.5 1.5 0 0 1 4 7Z"/><path d="M5 13.5h10"/></svg>
+        打印 / 保存
+      </button>
+      <button id="logout-button" class="button button--ghost" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3.5H4.5v13H8M12 6l4 4-4 4M6 10h10"/></svg>
+        退出查询
+      </button>
+    </div>
+  </header>
+
+  <main id="result-main" class="result" hidden>
+    <section class="result-hero" aria-labelledby="student-greeting">
+      <div class="result-hero__copy">
+        <p class="eyebrow">
+          <span class="eyebrow__line" aria-hidden="true"></span>
+          查询成功 · 成绩单已解锁
+        </p>
+        <h1 id="student-greeting">你好，<span id="student-name">同学</span></h1>
+        <p class="result-meta">
+          <span>编码 <b id="student-code">—</b></span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span>仅本人可见</span>
+        </p>
+      </div>
+      <div class="id-stamp" aria-hidden="true">
+        <span>已验证</span>
+        <strong>本人</strong>
+        <small>PRIVATE</small>
+      </div>
+    </section>
+
+    <section id="status-card" class="status-card" data-status="success" aria-labelledby="status-title">
+      <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+      <div class="status-card__watermark" id="status-watermark" aria-hidden="true">A+</div>
+
+      <div class="status-visual" aria-hidden="true">
+        <div class="visual visual--success">
+          <svg class="trophy" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="trophy-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffe7a3"/>
+                <stop offset=".45" stop-color="#e8b85b"/>
+                <stop offset="1" stop-color="#b97d20"/>
+              </linearGradient>
+              <radialGradient id="trophy-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#e8b85b" stop-opacity=".34"/>
+                <stop offset=".7" stop-color="#e8b85b" stop-opacity=".08"/>
+                <stop offset="1" stop-color="#e8b85b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle class="visual__halo" cx="110" cy="110" r="104" fill="url(#trophy-halo)"/>
+            <circle class="visual__orbit" cx="110" cy="110" r="84"/>
+            <circle class="visual__orbit visual__orbit--dash" cx="110" cy="110" r="101"/>
+            <g class="trophy__body">
+              <path class="trophy__cup" d="M70 52h80v31c0 27-17 45-40 45s-40-18-40-45V52Z" fill="url(#trophy-gold)"/>
+              <path class="trophy__handle" d="M70 63H49c0 25 9 39 29 42M150 63h21c0 25-9 39-29 42"/>
+              <rect x="96" y="127" width="28" height="18" rx="5" fill="url(#trophy-gold)"/>
+              <path d="M82 163h56l9 13H73l9-13Z" fill="url(#trophy-gold)"/>
+              <path class="trophy__star" d="m110 66 5.4 11 12.1 1.8-8.8 8.5 2.1 12-10.8-5.7-10.8 5.7 2.1-12-8.8-8.5 12.1-1.8L110 66Z" fill="#fff7dc"/>
+            </g>
+            <g class="sparkles">
+              <path d="M47 43v15M39.5 50.5h15"/>
+              <path d="M174 82v11M168.5 87.5h11"/>
+              <path d="M58 154v10M53 159h10"/>
+              <circle cx="170" cy="141" r="4"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="visual visual--support">
+          <svg class="sprout" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="leaf-green" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#b8e0c6"/>
+                <stop offset="1" stop-color="#4e9d73"/>
+              </linearGradient>
+              <radialGradient id="sprout-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#e8b85b" stop-opacity=".3"/>
+                <stop offset=".72" stop-color="#e8b85b" stop-opacity=".07"/>
+                <stop offset="1" stop-color="#e8b85b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle class="visual__halo" cx="110" cy="110" r="104" fill="url(#sprout-halo)"/>
+            <circle class="visual__orbit" cx="110" cy="110" r="84"/>
+            <circle class="visual__orbit visual__orbit--dash" cx="110" cy="110" r="101"/>
+            <circle class="sun" cx="158" cy="57" r="22"/>
+            <path class="sun-ray" d="M158 25v9M158 80v9M190 57h-9M135 57h-9M181 34l-6 6M141 74l-6 6M181 80l-6-6M141 40l-6-6"/>
+            <path class="ground" d="M39 166c31-11 111-11 142 0"/>
+            <path class="ground-dash" d="M52 179c25-6 91-6 116 0"/>
+            <path class="stem" d="M110 166c-3-28 3-48 0-76"/>
+            <path class="leaf leaf--left" d="M109 123c-25-1-40-16-42-34 22-1 38 12 42 34Z" fill="url(#leaf-green)"/>
+            <path class="leaf leaf--right" d="M111 103c23-3 38-18 40-37-22 0-37 14-40 37Z" fill="url(#leaf-green)"/>
+            <path class="leaf leaf--small" d="M110 143c-16-1-27-10-29-22 15 0 26 8 29 22Z" fill="url(#leaf-green)"/>
+            <circle class="dewdrop" cx="74" cy="102" r="3.2"/>
+            <path class="sparkles" d="M178 119v11M172.5 124.5h11M39 78v9M34.5 82.5h9"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="status-copy">
+        <p class="status-kicker" id="status-kicker">ALL CLEAR · 全部通过</p>
+        <h2 id="status-title">恭喜你</h2>
+        <p class="status-message" id="status-message"></p>
+        <div class="status-tags" id="status-tags"></div>
+        <p class="status-footnote" id="status-footnote">请继续保持这份认真与热爱。</p>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="成绩概览">
+      <article class="stat">
+        <span class="stat__index" aria-hidden="true">01</span>
+        <span class="stat__label">科目</span>
+        <p class="stat__value"><strong id="stat-subjects">—</strong><small>门</small></p>
+      </article>
+      <article class="stat">
+        <span class="stat__index" aria-hidden="true">02</span>
+        <span class="stat__label">及格科目</span>
+        <p class="stat__value"><strong id="stat-pass">—</strong><small>门</small></p>
+      </article>
+      <article class="stat" id="stat-credit-card">
+        <span class="stat__index" aria-hidden="true">03</span>
+        <span class="stat__label">学分</span>
+        <p class="stat__value"><strong id="stat-credit">—</strong></p>
+      </article>
+      <article class="stat" id="stat-gpa-card">
+        <span class="stat__index" aria-hidden="true">04</span>
+        <span class="stat__label">绩点</span>
+        <p class="stat__value"><strong id="stat-gpa">—</strong></p>
+      </article>
+    </section>
+
+    <div class="result-grid">
+      <section class="card table-card" aria-labelledby="table-title">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">ORIGINAL RECORD</p>
+            <h2 id="table-title">成绩明细</h2>
+          </div>
+          <span class="chip chip--source">表格原文</span>
+        </div>
+        <p class="card-lead">以下内容来自学校成绩表，仅显示当前验证学生的记录。</p>
+
+        <div class="table-wrap">
+          <table id="grade-table">
+            <caption class="sr-only">当前学生的成绩明细</caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">表格可左右滑动查看完整内容</p>
+
+        <div class="legend" aria-label="表格图例">
+          <span class="legend__item"><i class="swatch swatch--red" aria-hidden="true"></i>成绩栏目：红色不及格</span>
+          <span class="legend__item"><i class="swatch swatch--orange" aria-hidden="true"></i>学分栏目：橙色警告</span>
+          <span class="legend__item"><i class="swatch swatch--yellow" aria-hidden="true"></i>绩点栏目：黄色警告</span>
+        </div>
+        <p class="table-source">表格备注：<span id="source-note"></span></p>
+      </section>
+
+      <aside class="card insight-card" aria-labelledby="insight-title">
+        <p class="eyebrow">NEXT STEP</p>
+        <h2 id="insight-title">学业提示</h2>
+        <ul id="insight-list" class="insight-list"></ul>
+
+        <div class="privacy-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 6v6c0 4.7-3.3 8.2-8 9.7-4.7-1.5-8-5-8-9.7V6l8-3.2Z"/><path d="m8.3 11.8 2.5 2.5 4.9-5"/></svg>
+          <p><strong>仅本人可见</strong> 本页只包含当前学生的记录。退出查询后，浏览器中的临时信息会被清除。</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="result-footer">
+      <p>成绩数据以提供方为准 · 如对成绩有疑问，请联系管理员。</p>
+      <button id="logout-link" class="text-button" type="button">退出并清除本页信息</button>
+    </footer>
+  </main>
+
+  <section id="empty-state" class="empty-state" hidden>
+    <div class="empty-state__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.7a3.5 3.5 0 0 1 7 0V10"/><path d="M12 14v2.5"/></svg>
+    </div>
+    <h1>请先完成身份验证</h1>
+    <p id="empty-message">成绩单需要验证编码与姓名后才能查看。</p>
+    <a class="button button--primary" href="index.html">返回查询</a>
+  </section>
+
+  <div id="loading-state" class="loading-state" role="status" aria-live="polite">
+    <span class="loading-state__spinner" aria-hidden="true"></span>
+    正在读取成绩单…
+  </div>
+
+  <noscript>
+    <div class="noscript">请启用 JavaScript 后再查看成绩单。</div>
+  </noscript>
+
+  <script src="result.js"></script>
+</body>
+</html>

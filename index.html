@@ -1,0 +1,181 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5c46">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>成绩查询平台 · 学生成绩查询</title>
+  <meta name="description" content="成绩查询平台，学生凭编码与姓名查询个人成绩。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page page--login">
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb--one"></span>
+    <span class="orb orb--two"></span>
+    <span class="orb orb--three"></span>
+    <span class="ambient__grid"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="成绩查询平台学生成绩查询首页">
+      <span class="brand__mark" aria-hidden="true"><span>成</span></span>
+      <span class="brand__text">
+        <strong>成绩查询平台</strong>
+        <small>学业成绩查询</small>
+      </span>
+    </a>
+    <span class="header-note">
+      <span class="status-dot" aria-hidden="true"></span>
+      仅限本人查询
+    </span>
+  </header>
+
+  <main class="login">
+    <section class="login-hero" aria-labelledby="hero-title">
+      <p class="eyebrow reveal reveal--1">
+        <span class="eyebrow__line" aria-hidden="true"></span>
+        学业成绩 · 本人查询
+      </p>
+      <h1 id="hero-title" class="hero-title reveal reveal--2">
+        查收你的<br>
+        <span class="hero-title__accent">每一分努力</span>
+      </h1>
+      <p class="hero-lead reveal reveal--3">
+        输入成绩表上的编码与姓名，验证通过后直接查看属于你的成绩单。
+        页面不会展示其他同学的任何信息。
+      </p>
+      <ul class="hero-points reveal reveal--4">
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16.5 5v4.6c0 3.8-2.7 6.6-6.5 7.9-3.8-1.3-6.5-4.1-6.5-7.9V5L10 2.5Z"/><path d="m6.9 9.9 2 2 4.2-4.2"/></svg>
+          只展示本人记录
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8.5" width="12" height="8" rx="2"/><path d="M7 8.5V6.7a3 3 0 0 1 6 0v1.8"/></svg>
+          成绩数据加密
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.6-3.9"/><path d="M4.2 3.9v3.4h3.4"/></svg>
+          退出即清除
+        </li>
+      </ul>
+
+      <div class="hero-art reveal reveal--5" aria-hidden="true">
+        <span class="art-halo"></span>
+        <div class="paper paper--back"></div>
+        <div class="paper paper--front">
+          <div class="paper__head">
+            <span class="paper__eyebrow">ACADEMIC RECORD</span>
+            <span class="paper__stamp">本人</span>
+          </div>
+          <div class="paper__title">成绩单</div>
+          <div class="paper__rows">
+            <div class="paper__row"><span>制图</span><i class="bar bar--a"></i><b>—</b></div>
+            <div class="paper__row"><span>高数</span><i class="bar bar--b"></i><b>—</b></div>
+            <div class="paper__row"><span>现代</span><i class="bar bar--c"></i><b>—</b></div>
+            <div class="paper__row"><span>英语</span><i class="bar bar--d"></i><b>—</b></div>
+          </div>
+          <div class="paper__foot">
+            <span>PRIVATE RECORD</span>
+            <span>仅本人可见</span>
+          </div>
+        </div>
+        <div class="art-note art-note--one">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8.5" width="12" height="8" rx="2"/><path d="M7 8.5V6.7a3 3 0 0 1 6 0v1.8"/></svg>
+          加密存储
+        </div>
+        <div class="art-note art-note--two">
+          <span class="pulse-dot"></span>
+          仅展示本人记录
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel reveal reveal--3" aria-labelledby="login-title">
+      <div class="panel__top">
+        <span class="step">
+          <span class="step__current">01</span>
+          <span class="step__line" aria-hidden="true"></span>
+          <span class="step__total">02</span>
+        </span>
+        <span class="secure-badge">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16.5 5v4.6c0 3.8-2.7 6.6-6.5 7.9-3.8-1.3-6.5-4.1-6.5-7.9V5L10 2.5Z"/><path d="m7.1 9.8 1.9 1.9 3.9-3.9"/></svg>
+          安全验证
+        </span>
+      </div>
+
+      <h2 id="login-title">身份验证</h2>
+      <p class="panel__lead">请填写成绩表中与你对应的两项信息。</p>
+
+      <form id="query-form" class="query-form" novalidate autocomplete="off">
+        <div class="field">
+          <label for="student-code">编码</label>
+          <div class="input-shell">
+            <svg class="input-shell__icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M6.5 8h7M6.5 11h4.5"/></svg>
+            <input
+              id="student-code"
+              name="student-code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="请输入成绩表上的编码"
+              aria-describedby="form-message"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="student-name">姓名</label>
+          <div class="input-shell">
+            <svg class="input-shell__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M4.5 16c.7-3 2.7-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/></svg>
+            <input
+              id="student-name"
+              name="student-name"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="请输入你的姓名"
+              aria-describedby="form-message"
+              required
+            >
+          </div>
+        </div>
+
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+        <button id="submit-button" class="button button--primary" type="submit">
+          <span class="button__label">查询我的成绩</span>
+          <span class="button__spinner" aria-hidden="true"></span>
+          <svg class="button__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5"/></svg>
+        </button>
+      </form>
+
+      <div class="privacy-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 6v6c0 4.7-3.3 8.2-8 9.7-4.7-1.5-8-5-8-9.7V6l8-3.2Z"/><path d="m8.3 11.8 2.5 2.5 4.9-5"/></svg>
+        <p><strong>隐私说明</strong> 查询结果仅保存在当前浏览器标签页，不会上传服务器，也不会展示其他学生的信息。</p>
+      </div>
+
+      <p class="panel__help">编码或姓名与成绩表不一致时，将无法进入成绩页。如信息有误，请联系教务老师。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>成绩查询平台 · 学生成绩查询</span>
+    <span>成绩数据以提供方为准</span>
+  </footer>
+
+  <noscript>
+    <div class="noscript">请启用 JavaScript 后再查询成绩。</div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="crypto.js"></script>
+  <script src="query.js"></script>
+</body>
+</html>
